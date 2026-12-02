@@ -16,4 +16,4 @@ SRE Book 1e Ch4, Workbook Ch2–3 + App A, SRE Book 2e Ch8
 
 ## See also
 
-`error-budget-policy`, `alerting-on-slos`, `composing-slos`, `monitoring-observability`
+`error-budget-policy`, `alerting-on-slos`, `composing-slos`, `monitoring-observability`, `chaos-engineering`, `seasonal-peak-readiness`

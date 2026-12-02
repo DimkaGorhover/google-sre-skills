@@ -12,7 +12,7 @@
 
 ### Traffic & failure
 
-`load-management` → `handling-overload` → `cascading-failures` → `designing-for-resilience`
+`load-management` → `handling-overload` → `cascading-failures` → `designing-for-resilience` → `chaos-engineering`
 
 ### Data & pipelines
 
@@ -20,11 +20,11 @@
 
 ### Delivery
 
-`release-engineering` → `canarying-releases` → `testing-for-reliability` → `reliable-launches`
+`release-engineering` → `canarying-releases` → `testing-for-reliability` → `chaos-engineering` → `reliable-launches`
 
 ### Design
 
-`nalsd-system-design` → `simplicity` → `capacity-planning` → `composing-slos`
+`nalsd-system-design` → `simplicity` → `capacity-planning` → `seasonal-peak-readiness` → `composing-slos`
 
 ### Modern / AI
 
@@ -33,11 +33,13 @@
 
 ### Safety science (advanced)
 
-`safety-engineering-stpa-cast` after solid postmortem practice
+`safety-engineering-stpa-cast` after solid postmortem practice → feed constraints into `chaos-engineering`
 
 ## Quarterly practice
 
 - One noise-reduction campaign (`alert-noise-reduction`)
 - One error-budget policy negotiation
 - One DR/restore drill (`data-integrity` / `disaster-planning`)
+- One chaos/game-day on a proven failure class (`chaos-engineering`)
+- Ahead of peak season: dependency scorecard + GO/NO-GO (`seasonal-peak-readiness`)
 - One platform/paved-path improvement (`platform-engineering-sre`)

@@ -86,10 +86,10 @@
 | 11 Learning from incidents | `learning-from-incidents` |
 | 12 STPA / CAST | `safety-engineering-stpa-cast` |
 | 13 Automation | `automation-tooling`, `eliminating-toil` |
-| 14 Testing | `testing-for-reliability`, `canarying-releases` |
-| 15 Capacity | `capacity-planning` |
+| 14 Testing | `testing-for-reliability`, `canarying-releases`, `chaos-engineering` |
+| 15 Capacity | `capacity-planning`, `seasonal-peak-readiness` |
 | 16 Data management | `data-integrity` |
-| 17 Designing for resilience | `designing-for-resilience` |
+| 17 Designing for resilience | `designing-for-resilience`, `chaos-engineering` |
 | 18 Platform engineering | `platform-engineering-sre` |
 | 20 How SRE Supports AI | `sre-supports-ai` |
 | 21 How AI Supports SRE | `ai-supports-sre` |
@@ -101,6 +101,13 @@
 | Theme | Skill(s) |
 |-------|----------|
 | Intersection security↔reliability | `security-reliability-design` |
-| Disaster planning | `disaster-planning` |
+| Disaster planning | `disaster-planning`, `seasonal-peak-readiness` |
+
+## External companion sources → skills
+
+| Resource | Skill(s) |
+|----------|----------|
+| [Principles of Chaos Engineering](https://principlesofchaos.org/) | `chaos-engineering` |
+| [Getting started with chaos engineering (Google Cloud)](https://cloud.google.com/blog/products/devops-sre/getting-started-with-chaos-engineering) | `chaos-engineering` |
 | Crisis management | `crisis-management` |
 | Security incident aftermath | `security-incident-response` |

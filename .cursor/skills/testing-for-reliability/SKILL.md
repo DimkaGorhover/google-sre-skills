@@ -20,19 +20,22 @@ description: >-
 - Tests reduce uncertainty; they do not create certainty.
 - Production-like environments and progressive delivery catch what labs miss.
 - Fault injection finds cascade and degrade bugs traditional tests miss.
+- Basics from real incidents before clever novel experiments.
 - Test the emergency path (rollback, flag off) regularly.
 
 ## Workflow
 
-1. Map riskiest failure modes → missing tests.
+1. Map riskiest failure modes → missing tests (include postmortem classes).
 2. Ensure critical CUJ integration coverage.
 3. Add canary metrics as production tests.
-4. Pilot fault injection in nonprod then limited prod blast radius.
-5. Schedule DR / restore / failover tests.
+4. For systemic resilience experiments, follow `chaos-engineering` (hypothesis, blast radius, abort).
+5. Pilot fault injection in nonprod then limited prod blast radius.
+6. Schedule DR / restore / failover tests.
 
 ## Decision guide
 
 - If only unit tests gate prod → raise bar for critical services.
+- If chaos is requested without SLO/steady-state → load `chaos-engineering` first.
 
 ## Output template
 
@@ -51,7 +54,7 @@ description: >-
 
 ## Related skills
 
-`canarying-releases`, `disaster-planning`, `designing-for-resilience`
+`canarying-releases`, `disaster-planning`, `designing-for-resilience`, `chaos-engineering`
 
 ## Canonical references
 

@@ -14,4 +14,4 @@ Building Secure & Reliable Systems Ch16, SRE Book 1e testing/DR themes
 
 ## See also
 
-`data-integrity`, `crisis-management`, `testing-for-reliability`
+`data-integrity`, `crisis-management`, `testing-for-reliability`, `seasonal-peak-readiness`, `chaos-engineering`

@@ -17,6 +17,8 @@ TITLE_OVERRIDES = {
     "nalsd-system-design": "NALSD — Non-Abstract Large System Design",
     "safety-engineering-stpa-cast": "Safety Engineering with STPA / CAST",
     "pager-hygiene": "Pager Hygiene",
+    "chaos-engineering": "Chaos Engineering",
+    "seasonal-peak-readiness": "Seasonal Peak Readiness",
 }
 
 
@@ -240,10 +242,10 @@ SKILLS: list[dict] = [
     skill(
         name="sli-slo-design",
         description=(
-            "Design customer-centric SLIs and SLOs using Google SRE guidance: good/total "
-            "event ratios, availability/latency/freshness/correctness/completeness, "
-            "critical user journeys, and iterative targets. Use when creating or revising "
-            "SLIs/SLOs, writing SLO docs, or choosing what to measure."
+            "Design customer-centric SLIs and SLOs from critical user journeys using Google "
+            "SRE guidance: elicit CUJs, define good/total/null events, pick measurement "
+            "points, set foundational targets, and draft SLO docs. Use when creating or "
+            "revising SLIs/SLOs, writing SLO docs, or choosing what to measure."
         ),
         domain="foundations",
         sources=["SRE Book 1e Ch4", "Workbook Ch2–3 + App A", "SRE Book 2e Ch8"],
@@ -251,49 +253,72 @@ SKILLS: list[dict] = [
             "New service needs SLIs/SLOs",
             "Existing SLOs are ignored or always green/red",
             "Writing an SLO document",
+            "Agent must elicit critical user journeys before proposing SLIs",
             "Per-customer or client-side reliability questions",
         ],
         principles=[
-            "Prefer SLI = good_events / total_events (0–100% scale → natural error budget).",
-            "Measure from the user's perspective (load balancer / client / CUJ), not only internals.",
+            "Never invent CUJs or SLIs from service names alone — elicit journeys from owners first.",
+            "Prefer SLI = good_events / valid_events (0–100% scale → natural error budget).",
+            "Every event is good, bad, or null (excluded). Wrong denominator = wrong signal.",
+            "Measure from the user's perspective (edge / client / CUJ), then scope to the work unit that does the real job.",
             "Separate objectives: availability, latency, freshness, correctness, completeness.",
-            "100% is wrong; start from data; iterate; foundational before aspirational.",
-            "Document clarifications and caveats (what is excluded, where measured).",
+            "100% is wrong; start from data; foundational targets near current compliance before aspirational.",
+            "Document clarifications and caveats (exclusions, measurement point, known blind spots).",
         ],
         workflow=[
-            "Identify critical user journeys (CUJs) and user-visible failure modes.",
-            "For each CUJ pick SLI type(s) and measurement point.",
-            "Write SLI as ratio with explicit good/total definitions.",
-            "Analyze ≥28–30 days of history; scrub known anomalies.",
-            "Set target near historical compliance with small headroom (foundational).",
-            "Derive error budget = 100% − SLO; define window (commonly 28 days).",
-            "Write SLO document (see docs/templates/slo-document.md).",
-            "Wire burn-rate alerts (skill: alerting-on-slos) before celebrating.",
+            "STOP and run the Critical User Journey interview (extras) if CUJs are missing or vague — do not draft SLIs yet.",
+            "For each CUJ: name the user, steps, success look, and user-visible failure modes.",
+            "Map each failure mode to an SLI type and a measurement point (client, edge, work-span, prober, pipeline watermark).",
+            "Write the SLI as a ratio with explicit good / valid / null definitions and the exact work unit scoped in.",
+            "Validate columns/labels exist; sample true/false/null events against real traffic or traces.",
+            "Analyze ≥28–30 days of history (scrub known anomalies / freezes); compute historical compliance.",
+            "Set foundational target near compliance with small headroom (~0.5–2%); note aspirational as a follow-on.",
+            "Derive error budget = 100% − SLO; choose window (commonly 28–30 days).",
+            "Write SLO document (docs/templates/slo-document.md) and list open questions for owners.",
+            "Wire burn-rate alerts (skill: alerting-on-slos) and error-budget policy before celebrating.",
         ],
         decisions=[
-            "HTTP APIs: often success = non-5xx (or stricter app-defined); latency with dual thresholds (e.g. 90%/99%).",
+            "HTTP APIs: success = app-defined good response (often non-5xx); latency with dual thresholds (e.g. 90%/99%).",
             "Pipelines: freshness + completeness + correctness probers beat raw job success.",
-            "Low volume: protect against noise; consider longer windows or min-request guards.",
+            "Low volume: longer windows and/or min-request guards; expect spiky burns.",
+            "If owner cannot name a CUJ → treat as discovery task; propose candidate journeys and ask them to confirm/rank.",
+            "If only infra metrics exist → instrument or probe the CUJ before claiming an SLO.",
             "Per-customer SLOs (2e): only when contracts/segmentation justify complexity.",
         ],
         output=dedent(
             """\
             # SLO draft
-            - Service / CUJ:
-            - SLI (good/total + measurement point):
-            - SLO target(s) + window:
-            - Error budget (events/%):
+            - Service:
+            - CUJs (confirmed by):
+            - Per CUJ:
+              - User-visible success / failure:
+              - SLI type + measurement point:
+              - Good / valid / null definitions:
+              - Work-unit scope:
+              - Historical compliance (window):
+              - Foundational SLO + headroom:
+              - Error budget:
             - Exclusions / caveats:
-            - Data window analyzed:
-            - Alerting plan:
+            - Open questions for owners:
+            - Alerting + policy plan:
             """
         ),
         anti=[
-            "CPU/disk as SLIs for user happiness.",
+            "Drafting SLIs without interviewing for CUJs.",
+            "CPU/disk/queue depth as proxies for user happiness.",
             "Aspirational targets far above current reality with no plan.",
-            "Undefined denominators or heartbeats polluting success rate.",
+            "Undefined denominators, heartbeats, or healthchecks polluting success rate.",
+            "Root-receive / whole-trace SLIs when a specific work span does the job.",
+            "One global SLO that hides critical journeys behind high-volume noise.",
         ],
-        related=["error-budget-policy", "alerting-on-slos", "composing-slos", "monitoring-observability"],
+        related=[
+            "error-budget-policy",
+            "alerting-on-slos",
+            "composing-slos",
+            "monitoring-observability",
+            "chaos-engineering",
+            "seasonal-peak-readiness",
+        ],
         urls=[
             ("Implementing SLOs", "https://sre.google/workbook/implementing-slos/"),
             ("SLO document example", "https://sre.google/workbook/slo-document/"),
@@ -301,19 +326,68 @@ SKILLS: list[dict] = [
         ],
         extras=dedent(
             """\
+            ## Agent rule: elicit before invent
+
+            If the user has not confirmed critical user journeys, **ask these questions first**
+            (adapt wording; do not skip). Capture answers before writing formulas.
+
+            ### Critical User Journey interview
+
+            1. **Who is the user?** (end customer, internal operator, partner API, batch consumer)
+            2. **What is the job to be done?** One sentence: "When X, the user needs Y so that Z."
+            3. **What are the steps in the happy path?** List 3–7 steps the user or client takes.
+            4. **Which steps are critical vs optional?** Rank; only critical steps need SLOs first.
+            5. **What does success look like to the user?** (page renders, send accepted, export ready, data fresh enough)
+            6. **What failures hurt most?** Timeout, hard error, wrong data, stale data, partial completion, silent drop.
+            7. **Where should we measure?** Client RUM, edge/LB, application work span, synthetic prober, pipeline watermark.
+            8. **What traffic is out of scope?** Healthchecks, internal admin, canaries, retries, known test tenants.
+            9. **What is peak vs typical?** Seasonality, launches, batch windows — may need separate windows or guards.
+            10. **Who owns the journey and the page?** Product + eng + on-call; no owner → no SLO yet.
+
+            Prefer 1–3 CUJs per service for v1. More journeys only after the first set is measured and alerted.
+
+            ## SLI event semantics
+
+            | Return | Meaning |
+            |--------|---------|
+            | good | Event met the user promise (counts toward compliance) |
+            | bad | Event failed the promise (consumes error budget) |
+            | null | Excluded from the denominator (out of scope) |
+
+            Write the ratio as `good / (good + bad)`. Never leave null rules implicit.
+
             ## Canonical SLI shapes
 
             | Type | Example good event |
             |------|--------------------|
-            | Availability | Request returns non-5xx (or app success) |
-            | Latency | Request completes under threshold T |
+            | Availability | Request returns app success (not merely TCP OK) |
+            | Latency | Completes under threshold T (often dual: e.g. 90% and 99%) |
             | Freshness | Read uses data younger than T |
             | Correctness | Prober expected == actual |
-            | Completeness | Batch processed 100% of eligible records |
+            | Completeness | Batch processed all eligible records |
+
+            ## Work-unit scoping
+
+            Anchor the SLI to the unit of work that delivers the CUJ step — not ambient traffic:
+
+            - Prefer the operation span / handler / consumer that does the job.
+            - Avoid raw root receive alone unless the service is that simple.
+            - Avoid child infra spans (DB/cache/queue) as the sole SLI unless that *is* the CUJ.
+            - Exclude heartbeats and probes via null rules.
+
+            ## Foundational vs aspirational
+
+            | Pattern | Example | Result |
+            |---------|---------|--------|
+            | Too much headroom | Compliance 99.9%, target 99.0% | Budget never burns; SLO ignored |
+            | Foundational | Compliance 99.7%, target 99.5% | Meaningful budget; earlier signal |
+            | Aspirational | Target 99.99% with 99.5% reality | Permanent red; no trust |
+
+            Ship foundational first; track aspirational as a reliability project with a plan.
 
             ## Dual latency thresholds
 
-            Common pattern from the Workbook: e.g. 90% < 400ms AND 99% < 850ms — separate budgets.
+            Workbook pattern: e.g. 90% < 400ms AND 99% < 850ms — separate budgets and burns.
             """
         ),
     ),
@@ -1044,49 +1118,114 @@ SKILLS.extend(
         skill(
             name="safety-engineering-stpa-cast",
             description=(
-                "Apply STAMP/STPA/CAST safety engineering methods from SRE Book 2e for "
-                "hazard analysis and richer postmortems beyond linear root cause. Use for "
-                "complex incident learning and proactive hazard analysis."
+                "Apply STAMP/STPA/CAST safety engineering for hazard analysis and richer "
+                "postmortems: model control loops, unsafe control actions, process-model "
+                "flaws, and feedback blind spots beyond linear root cause. Use for complex "
+                "incident learning, proactive change safety, and preparing STAMP-ready evidence."
             ),
             domain="operations",
             sources=["SRE Book 2e Ch12"],
             when=[
                 "Complex incident with multiple control failures",
-                "Proactive hazard analysis for a change",
-                "Traditional 5 Whys feels insufficient",
+                "Proactive hazard analysis for a change or seasonal peak",
+                "Traditional 5 Whys / component-failure RC feels insufficient",
+                "Preparing a control-structure map before chaos or architecture review",
             ],
             principles=[
-                "Accidents arise from inadequate control in complex systems, not only component failure.",
-                "STPA: forward-looking unsafe control actions + causal scenarios.",
-                "CAST: backward-looking accident analysis with system structure.",
-                "Complements — does not always replace — classic SRE postmortems.",
+                "Accidents arise from inadequate control in sociotechnical systems, not only broken components.",
+                "STAMP is the model; STPA is forward-looking hazard analysis; CAST is backward-looking accident analysis.",
+                "Controllers act on a process model — wrong/stale models cause unsafe control even when parts work.",
+                "Every loop needs controller, actuator, controlled process, and feedback sensors.",
+                "Complements — does not always replace — classic blameless postmortems and chaos experiments.",
             ],
             workflow=[
-                "Scope the system and losses of interest.",
-                "Model control structure (controllers, actuators, sensors, process).",
-                "Identify unsafe control actions.",
-                "Build causal scenarios / constraints.",
-                "Translate into design requirements or postmortem actions.",
+                "Gather STAMP prep inputs (extras): CUJs/losses, controllers, actuators, sensors, recent incidents, scale/automation paths.",
+                "Scope losses of interest in user terms (data loss, failed send, unusable UI, stalled pipeline).",
+                "Draw the control structure for one CUJ: who commands what, through which actuator, with which feedback.",
+                "List process-model assumptions (what the controller believes is true) and where feedback can lie (green HC, wrong 404, lagging metrics).",
+                "Enumerate unsafe control actions (UCAs) for each control action: not provided / provided incorrectly / wrong timing / stopped too soon or applied too long.",
+                "Build causal scenarios that combine UCA + context (migration, peak load, deploy, shared fate).",
+                "Translate into enforceable constraints: timeouts, isolation, feedback signals, abort criteria, runbook checks.",
+                "Feed constraints into design, chaos hypotheses (`chaos-engineering`), and postmortem actions; assign owners.",
             ],
             decisions=[
-                "If team is new → pilot STPA on one CUJ before mandating.",
+                "If team is new → pilot STPA on one CUJ before mandating org-wide.",
+                "If 'root cause' is a single machine → still ask which control loop failed to contain blast radius.",
+                "If sensors only answer 'process up' → add CUJ/SLO feedback before claiming control.",
+                "If automation can act faster than humans → treat the automator as a controller with its own UCAs.",
             ],
             output=dedent(
                 """\
                 # STPA/CAST worksheet
-                - Scope / losses:
-                - Control structure summary:
-                - Unsafe control actions:
-                - Scenarios:
-                - New constraints / actions:
+                - Scope / losses (user terms):
+                - Prep inputs available / missing:
+                - Control structure (controller → actuator → process ← sensor):
+                - Process-model assumptions:
+                - Feedback blind spots:
+                - Unsafe control actions (by type):
+                - Scenarios (context + UCA):
+                - New constraints / owners / verification (test, chaos, alert):
                 """
             ),
-            anti=["Using STPA jargon without actionable constraints."],
-            related=["learning-from-incidents", "designing-for-resilience"],
+            anti=[
+                "Using STPA jargon without actionable constraints and owners.",
+                "Stopping at component failure when a control loop allowed the loss.",
+                "Healthcheck-only feedback for a multi-step CUJ.",
+                "Treating STPA as paperwork after the design is frozen.",
+            ],
+            related=[
+                "learning-from-incidents",
+                "designing-for-resilience",
+                "chaos-engineering",
+                "cascading-failures",
+                "sli-slo-design",
+            ],
             urls=[
                 ("SRE Book 2e overview", "https://sre.google/books/"),
                 ("2e blog", "https://cloud.google.com/blog/products/devops-sre/sre-book-second-edition"),
             ],
+            extras=dedent(
+                """\
+                ## Prepare for STAMP (what to collect first)
+
+                Before drawing loops, assemble:
+
+                | Input | Why |
+                |-------|-----|
+                | Confirmed CUJs + losses | Bounds what "accident" means |
+                | Controllers | Humans, autoscalers, deploy systems, WAF/rate limiters, retry clients, feature flags |
+                | Actuators | Config knobs, replica counts, timeouts, ACLs, kill switches, queue depth limits |
+                | Sensors / feedback | Healthchecks, SLIs/SLOs, lag, error rates, business KPIs, tickets |
+                | Shared fate | Multi-tenant pools, shared DBs, single edge, global control planes |
+                | Recent incidents / near-misses | Seed UCAs and flawed models |
+                | Change paths | Deploy, config, scale-up, traffic shift — who can act how fast |
+
+                Ask owners: "Who can force this journey into a bad state, how do they know it worked, and what stops them if feedback is wrong?"
+
+                ## Four STPA unsafe control action types
+
+                | Type | Prompt |
+                |------|--------|
+                | Not provided | Missing timeout, retry budget, shed, isolation, or rollback |
+                | Provided incorrectly / wrong scope | Block shared IP; scale wrong pool; treat "not found" as hard failure |
+                | Wrong timing / order | Sync retries (thundering herd); scale arrives after cliff; race on migrate |
+                | Stopped too soon / applied too long | Abort cancelled early; unbounded call pins workers past LB idle |
+
+                ## Process-model failure patterns (common in SRE)
+
+                - Green health while critical dependency path is dead
+                - Migration / partial state read as "entity missing"
+                - Autoscaler using a lagging or wrong metric
+                - Rate limits keyed by shared identity (IP) instead of tenant
+                - Operator believes freeze is on while a path still deploys
+
+                ## CAST vs STPA
+
+                - **STPA:** design-time / change-time — prevent losses.
+                - **CAST:** after an accident — reconstruct control structure and why constraints failed.
+                Use CAST to improve the next STPA, not to blame individuals.
+                """
+            ),
         ),
         skill(
             name="outage-tracking",

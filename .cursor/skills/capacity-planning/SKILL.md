@@ -1,7 +1,7 @@
 ---
 name: capacity-planning
 description: >-
-  Plan capacity the modern Google SRE way: demand forecasting, uncertainty, failure domains, efficiency, and AI-era accelerator constraints. Use for capacity reviews, launches, and resource risk.
+  Plan capacity the modern Google SRE way: demand forecasting, uncertainty, failure domains, shared-dependency cliffs, efficiency, and AI-era accelerator constraints. Use for capacity reviews, launches, seasonal peaks, and resource risk.
 ---
 
 # Capacity Planning
@@ -13,46 +13,54 @@ description: >-
 
 - Quarterly capacity plan
 - Launch sizing
+- Holiday / seasonal / campaign peak sizing
 - GPU/TPU or scarce resource planning
 
 ## Principles
 
 - Engineer to reduce fragile manual capacity planning where possible — but do not fly blind.
 - Quantify uncertainty; plan for demand + failure domain loss.
+- Headroom on the easy layer (CPU, brokers) is not headroom on shared deps (DB, connection pools, partitions).
+- Simultaneous scale of many callers into one dependency is a correlated failure, not N independent plans.
 - Efficiency and reclaiming stranded capacity are reliability work.
 - AI fleets: fungibility, utilization/loss frameworks, power, and scheduling primitives matter.
 
 ## Workflow
 
-1. Forecast demand with ranges; list drivers and leading indicators.
-2. Map capacity to failure domains; reserve for N+1 / region loss as required.
-3. Identify bottlenecks and degrade plans when short.
-4. Set utilization targets and stranded capacity hunts.
-5. For launches: peak model + soak + abort thresholds.
+1. Forecast demand with ranges; list drivers and leading indicators (incl. seasonality).
+2. Map CUJs → critical path deps; score each dep's live headroom vs peak forecast.
+3. Map capacity to failure domains; reserve for N+1 / region loss as required.
+4. Identify bottlenecks and degrade plans when short; mark 'max replicas == partitions' as no horizontal headroom.
+5. Set utilization targets and stranded capacity hunts.
+6. For launches or peaks: peak model + soak + abort thresholds; prefer `seasonal-peak-readiness` for holiday windows.
 
 ## Decision guide
 
 - If supply constrained → demand shaping + prioritization of CUJs.
+- If callers scale before deps are green → NO-GO; fix deps first.
+- If only average-day data → do not claim peak readiness.
 
 ## Output template
 
 ```markdown
 # Capacity plan
-- Demand forecast (range):
+- Demand forecast (range + seasonal drivers):
+- CUJ → dependency scorecard:
 - Failure domain assumptions:
-- Headroom / risks:
+- Headroom / cliffs:
 - Efficiency actions:
-- Launch/peak plan:
+- Launch/peak / abort plan:
 ```
 
 ## Anti-patterns
 
 - Planning to average only.
-- Ignoring correlated failures.
+- Ignoring correlated failures and shared deps.
+- Raising every HPA min without a dependency scorecard.
 
 ## Related skills
 
-`handling-overload`, `sre-supports-ai`, `reliable-launches`
+`handling-overload`, `sre-supports-ai`, `reliable-launches`, `seasonal-peak-readiness`, `composing-slos`
 
 ## Canonical references
 

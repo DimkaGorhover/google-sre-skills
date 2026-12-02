@@ -51,7 +51,7 @@ description: >-
 
 ## Related skills
 
-`data-integrity`, `crisis-management`, `testing-for-reliability`
+`data-integrity`, `crisis-management`, `testing-for-reliability`, `seasonal-peak-readiness`, `chaos-engineering`
 
 ## Canonical references
 

@@ -15,4 +15,4 @@ SRE Book 2e Ch15, SRE Book 1e (related load chapters)
 
 ## See also
 
-`handling-overload`, `sre-supports-ai`, `reliable-launches`
+`handling-overload`, `sre-supports-ai`, `reliable-launches`, `seasonal-peak-readiness`, `composing-slos`

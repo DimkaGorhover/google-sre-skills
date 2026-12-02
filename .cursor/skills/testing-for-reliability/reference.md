@@ -14,4 +14,4 @@ SRE Book 1e Ch17, SRE Book 2e Ch14
 
 ## See also
 
-`canarying-releases`, `disaster-planning`, `designing-for-resilience`
+`canarying-releases`, `disaster-planning`, `designing-for-resilience`, `chaos-engineering`

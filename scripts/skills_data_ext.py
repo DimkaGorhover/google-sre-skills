@@ -240,44 +240,61 @@ EXT_SKILLS: list[dict] = [
         name="capacity-planning",
         description=(
             "Plan capacity the modern Google SRE way: demand forecasting, uncertainty, "
-            "failure domains, efficiency, and AI-era accelerator constraints. Use for "
-            "capacity reviews, launches, and resource risk."
+            "failure domains, shared-dependency cliffs, efficiency, and AI-era accelerator "
+            "constraints. Use for capacity reviews, launches, seasonal peaks, and resource risk."
         ),
         domain="resilience",
         sources=["SRE Book 2e Ch15", "SRE Book 1e (related load chapters)"],
         when=[
             "Quarterly capacity plan",
             "Launch sizing",
+            "Holiday / seasonal / campaign peak sizing",
             "GPU/TPU or scarce resource planning",
         ],
         principles=[
             "Engineer to reduce fragile manual capacity planning where possible — but do not fly blind.",
             "Quantify uncertainty; plan for demand + failure domain loss.",
+            "Headroom on the easy layer (CPU, brokers) is not headroom on shared deps (DB, connection pools, partitions).",
+            "Simultaneous scale of many callers into one dependency is a correlated failure, not N independent plans.",
             "Efficiency and reclaiming stranded capacity are reliability work.",
             "AI fleets: fungibility, utilization/loss frameworks, power, and scheduling primitives matter.",
         ],
         workflow=[
-            "Forecast demand with ranges; list drivers and leading indicators.",
+            "Forecast demand with ranges; list drivers and leading indicators (incl. seasonality).",
+            "Map CUJs → critical path deps; score each dep's live headroom vs peak forecast.",
             "Map capacity to failure domains; reserve for N+1 / region loss as required.",
-            "Identify bottlenecks and degrade plans when short.",
+            "Identify bottlenecks and degrade plans when short; mark 'max replicas == partitions' as no horizontal headroom.",
             "Set utilization targets and stranded capacity hunts.",
-            "For launches: peak model + soak + abort thresholds.",
+            "For launches or peaks: peak model + soak + abort thresholds; prefer `seasonal-peak-readiness` for holiday windows.",
         ],
         decisions=[
             "If supply constrained → demand shaping + prioritization of CUJs.",
+            "If callers scale before deps are green → NO-GO; fix deps first.",
+            "If only average-day data → do not claim peak readiness.",
         ],
         output=dedent(
             """\
             # Capacity plan
-            - Demand forecast (range):
+            - Demand forecast (range + seasonal drivers):
+            - CUJ → dependency scorecard:
             - Failure domain assumptions:
-            - Headroom / risks:
+            - Headroom / cliffs:
             - Efficiency actions:
-            - Launch/peak plan:
+            - Launch/peak / abort plan:
             """
         ),
-        anti=["Planning to average only.", "Ignoring correlated failures."],
-        related=["handling-overload", "sre-supports-ai", "reliable-launches"],
+        anti=[
+            "Planning to average only.",
+            "Ignoring correlated failures and shared deps.",
+            "Raising every HPA min without a dependency scorecard.",
+        ],
+        related=[
+            "handling-overload",
+            "sre-supports-ai",
+            "reliable-launches",
+            "seasonal-peak-readiness",
+            "composing-slos",
+        ],
         urls=[
             ("SRE Book 2e", "https://sre.google/books/"),
             ("2e blog (capacity/AI themes)", "https://cloud.google.com/blog/products/devops-sre/sre-book-second-edition"),
@@ -625,17 +642,20 @@ EXT_SKILLS: list[dict] = [
             "Tests reduce uncertainty; they do not create certainty.",
             "Production-like environments and progressive delivery catch what labs miss.",
             "Fault injection finds cascade and degrade bugs traditional tests miss.",
+            "Basics from real incidents before clever novel experiments.",
             "Test the emergency path (rollback, flag off) regularly.",
         ],
         workflow=[
-            "Map riskiest failure modes → missing tests.",
+            "Map riskiest failure modes → missing tests (include postmortem classes).",
             "Ensure critical CUJ integration coverage.",
             "Add canary metrics as production tests.",
+            "For systemic resilience experiments, follow `chaos-engineering` (hypothesis, blast radius, abort).",
             "Pilot fault injection in nonprod then limited prod blast radius.",
             "Schedule DR / restore / failover tests.",
         ],
         decisions=[
             "If only unit tests gate prod → raise bar for critical services.",
+            "If chaos is requested without SLO/steady-state → load `chaos-engineering` first.",
         ],
         output=dedent(
             """\
@@ -647,7 +667,12 @@ EXT_SKILLS: list[dict] = [
             """
         ),
         anti=["Chaos without observability or abort.", "Never testing rollback."],
-        related=["canarying-releases", "disaster-planning", "designing-for-resilience"],
+        related=[
+            "canarying-releases",
+            "disaster-planning",
+            "designing-for-resilience",
+            "chaos-engineering",
+        ],
         urls=[
             ("Testing for Reliability", "https://sre.google/sre-book/testing-for-reliability/"),
         ],
@@ -924,7 +949,13 @@ EXT_SKILLS: list[dict] = [
             """
         ),
         anti=["Binders nobody drills.", "DR only for compliance theater."],
-        related=["data-integrity", "crisis-management", "testing-for-reliability"],
+        related=[
+            "data-integrity",
+            "crisis-management",
+            "testing-for-reliability",
+            "seasonal-peak-readiness",
+            "chaos-engineering",
+        ],
         urls=[
             ("Building Secure & Reliable Systems", "https://google.github.io/building-secure-and-reliable-systems/"),
         ],
@@ -1703,6 +1734,225 @@ EXT_SKILLS: list[dict] = [
             | 99.9% | ~43.8 m |
             | 99.99% | ~4.4 m |
             | 99.999% | ~26 s |
+            """
+        ),
+    ),
+    skill(
+        name="chaos-engineering",
+        description=(
+            "Design and run chaos / resilience experiments the Google Cloud + Principles "
+            "of Chaos way: CUJ steady-state, hypotheses, blast radius, basics-before-"
+            "cleverness, dry/isolated first, evidence ladders, and remediations. Use for "
+            "chaos planning, fault injection, game days, or blast-radius reviews."
+        ),
+        domain="resilience",
+        sources=[
+            "SRE Book 1e Ch17 (testing themes)",
+            "SRE Book 2e Ch14/17",
+            "Google Cloud chaos engineering guidance",
+            "Principles of Chaos Engineering",
+        ],
+        when=[
+            "Planning chaos experiments or game days",
+            "Fault injection / resilience rehearsal",
+            "Validating degrade modes and abort criteria",
+            "Turning postmortems into executable failure hypotheses",
+        ],
+        principles=[
+            "Unit of value is a verified engineering decision for a customer journey — not scenario count.",
+            "Build a hypothesis around measurable steady state (SLI/SLO proxies), then try to disprove it.",
+            "Basics before cleverness: cover proven incident classes before novel multi-fault art.",
+            "Blast chains matter more than isolated component kills; model shared deps and amplifiers.",
+            "Minimize blast radius; dry/isolated and nonprod first; production only with written RoE.",
+            "Silence is failure: if detection would not page, the experiment found an observability gap.",
+            "Label evidence: observed config → hypothesized → reproduced behavior; unknown ≠ pass.",
+        ],
+        workflow=[
+            "Confirm CUJs and steady-state metrics (`sli-slo-design`); ask 'Don't I need an SLO?' if missing.",
+            "Write RoE: scope, mode (dry / isolated / selective prod), abort criteria, approver, comms.",
+            "Inventory proven failure classes from postmortems for this stack; schedule those first.",
+            "Map topology neighborhood: callers, deps, shared pools, autoscalers, healthchecks.",
+            "Optional: run a light STPA pass (`safety-engineering-stpa-cast`) for control-loop hazards.",
+            "Design experiments: real-world variables, expected CUJ impact, affected vs not-affected.",
+            "Execute with observability on; stop on abort; capture timelines and customer-visible signals.",
+            "Score findings; rank remediations by blast radius × likelihood × detectability gap.",
+            "Close with owners, verification tests, and whether the basic-bar cell is now covered.",
+        ],
+        decisions=[
+            "If no steady-state / SLO → do readiness discovery; mark provisional; do not claim pass/fail.",
+            "If only unit/integration tests exist → still useful, but do not call it chaos until deps + CUJ metrics are in play.",
+            "If HC stays green while CUJ fails → treat as must-fix detection gap.",
+            "If max replicas equals partition count → backlog soak is impossible; experiment must include that constraint.",
+            "Combinations only after the basic bar for that stack is green or explicitly blocked with a plan.",
+        ],
+        output=dedent(
+            """\
+            # Chaos engagement brief
+            - CUJs + steady state:
+            - RoE / mode / abort:
+            - Proven classes covered first:
+            - Hypotheses (variable → expected CUJ effect):
+            - Blast chain (affected / not-affected):
+            - Evidence ladder per finding:
+            - Remediations (ranked) + owners:
+            - Detection gaps:
+            - Follow-ups / basic-bar status:
+            """
+        ),
+        anti=[
+            "Breaking prod without RoE, abort, or steady-state metrics.",
+            "Catalog of failure modes counted as coverage without execution.",
+            "Scenario bingo disconnected from CUJs and remediations.",
+            "Retry folklore without code/config evidence.",
+            "Calling a green scorecard when sensors cannot see the CUJ.",
+        ],
+        related=[
+            "testing-for-reliability",
+            "designing-for-resilience",
+            "cascading-failures",
+            "safety-engineering-stpa-cast",
+            "sli-slo-design",
+            "disaster-planning",
+            "seasonal-peak-readiness",
+        ],
+        urls=[
+            ("Getting started with chaos engineering", "https://cloud.google.com/blog/products/devops-sre/getting-started-with-chaos-engineering"),
+            ("Principles of Chaos Engineering", "https://principlesofchaos.org/"),
+            ("Testing for Reliability", "https://sre.google/sre-book/testing-for-reliability/"),
+        ],
+        extras=dedent(
+            """\
+            ## Steady-state hypothesis template
+
+            > While `<CUJ>` runs at `<load>`, `<SLI>` stays within `<bound>` for `<window>`
+            > even if `<failure variable>` occurs. Abort if `<customer-visible abort>`.
+
+            ## Experiment quality bar
+
+            | Bar | Meaning |
+            |-----|---------|
+            | Journey-linked | Ties to a named CUJ / SLO |
+            | Realistic | Failure happens in your stack (timeouts, drains, disk, deps) |
+            | Observable | Would pages/alerts fire before customers complain? |
+            | Contained | Blast radius + abort documented |
+            | Actionable | Finding becomes a ranked fix or explicit risk accept |
+
+            ## Basics-before-cleverness checklist
+
+            - Deploy / config half-release and shallow health
+            - Process death while HC green
+            - Missing client timeouts vs LB idle
+            - Dependency outage / stall with retry amplification
+            - Queue/consumer scale ceilings (HPA/KEDA vs partitions)
+            - Shared datastore writer cliffs and hot keys
+            - Disk / connection / quota ceilings on stateful deps
+
+            Novel multi-fault experiments come **after** these are executed or blocked with owners.
+            """
+        ),
+    ),
+    skill(
+        name="seasonal-peak-readiness",
+        description=(
+            "Prepare for holidays, seasonality, and campaign peaks: dependency scorecards, "
+            "proven-vs-forecast volume, freeze/war-room discipline, staggered scale, and "
+            "GO/NO-GO abort criteria. Use for Black Friday/Cyber Monday, year-end, or any "
+            "correlated traffic surge readiness review."
+        ),
+        domain="resilience",
+        sources=[
+            "SRE Book 2e Ch15 (capacity)",
+            "SRE Book 1e Ch21–22 (overload/cascades)",
+            "SRE Book 2e Ch17 (resilience design)",
+            "Building Secure & Reliable Systems (disaster prestaging themes)",
+        ],
+        when=[
+            "Holiday / BFCM / year-end readiness",
+            "Seasonal or campaign traffic spikes",
+            "Simultaneous HPA/floor raises across many services",
+            "War-room GO/NO-GO before a peak window",
+        ],
+        principles=[
+            "Last year's cleared volume is proof only if the same deps are healthy — not if every min replica was raised.",
+            "Fragility + shared dependencies usually beat 'broker CPU looks fine'.",
+            "Scale callers only after dependency cliffs are green; staggered beats simultaneous.",
+            "Pre-scale without freeze + abort criteria increases Sev risk.",
+            "Track sustain targets customers feel (lag, throttle≈0, CUJ SLOs), not only infra utilization.",
+            "Unproven new paths in the peak window are first-class risks.",
+        ],
+        workflow=[
+            "Define the peak window, CUJs, and success metrics (tie to `sli-slo-design` / SLOs).",
+            "Build a demand table: current baseline vs last proven peak vs stress (+X%).",
+            "Build a dependency scorecard: config/limit, live peak, headroom, simultaneous-scale risk (GO/NO-GO).",
+            "List collision math: which callers share RDS, Dynamo, MSK connections, thrift pools, partition ceilings.",
+            "Sequence work: fix blockers → freeze risky change → stagger floor raises → soft-ramp unproven paths.",
+            "Prestaged ops: war room roster, dashboards, abort thresholds, comms, rollback owners (`disaster-planning`).",
+            "Optional: chaos/game-day the top cliffs in dry/isolated mode (`chaos-engineering`).",
+            "Publish GO / CONDITIONAL / NO-GO with explicit sustain targets and open gaps.",
+        ],
+        decisions=[
+            "Dep blockers open + all mins raised together → NO-GO.",
+            "Deps green + freeze on + staggered scale → GO for proven-peak class volume.",
+            "Want +X% beyond proven → CONDITIONAL; abort on first cliff (lag, throttles, conn, disk).",
+            "If enrich/consumer maxReplicas == partitions → do not treat 'more pods' as the recovery plan.",
+        ],
+        output=dedent(
+            """\
+            # Seasonal peak readiness
+            - Window / CUJs / success metrics:
+            - Demand: now vs proven peak vs stress:
+            - Dependency scorecard (GO/NO-GO):
+            - Collision / shared-fate notes:
+            - Sequence (deps → freeze → stagger):
+            - War room / abort thresholds:
+            - Decision: GO | CONDITIONAL | NO-GO
+            - Open gaps (do not pretend closed):
+            """
+        ),
+        anti=[
+            "Raising every Confluence/HPA floor at once into known throttling deps.",
+            "Treating last year as automatic proof without a live scorecard.",
+            "No freeze / no abort / no war-room owner.",
+            "Planning catch-up with horizontal scale that physically cannot exist.",
+        ],
+        related=[
+            "capacity-planning",
+            "handling-overload",
+            "cascading-failures",
+            "disaster-planning",
+            "chaos-engineering",
+            "sli-slo-design",
+            "reliable-launches",
+        ],
+        urls=[
+            ("SRE Book 2e", "https://sre.google/books/"),
+            ("Addressing Cascading Failures", "https://sre.google/sre-book/addressing-cascading-failures/"),
+            ("Handling Overload", "https://sre.google/sre-book/handling-overload/"),
+            ("Building Secure & Reliable Systems", "https://google.github.io/building-secure-and-reliable-systems/"),
+        ],
+        extras=dedent(
+            """\
+            ## Dependency scorecard columns
+
+            | Layer | Config / limit | Live peak | Headroom | Simultaneous scale? |
+            |-------|----------------|-----------|----------|---------------------|
+            | (fill per critical dep) | | | | GO / NO-GO / BLOCKER |
+
+            ## Sustain targets (examples — adapt to CUJs)
+
+            - Journey lag / freshness within agreed bound at peak
+            - Critical store throttles ≈ 0 sustained
+            - Shared DB CPU under agreed ceiling
+            - Broker disk / connection count under cliff with alarm lead time
+            - No deploys outside freeze except break-glass
+
+            ## Agent interview (ask before drafting GO)
+
+            1. What is the peak window and which CUJs must hold?
+            2. What volume did we **prove** last peak vs what are we forecasting?
+            3. Which shared deps do many callers hit if floors rise together?
+            4. Where is horizontal scale impossible (partition / connection / quota ceilings)?
+            5. What is frozen, who runs the room, and what aborts a scale-up?
             """
         ),
     ),

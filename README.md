@@ -1,6 +1,6 @@
 # Google SRE Skills
 
-**55 tactical Cursor Agent skills** that turn Google’s SRE literature into workflows you can run in chat: design SLIs/SLOs, cut pager noise, manage incidents, review resilience, ship canaries, adopt AI ops safely, and more.
+**57 tactical Cursor Agent skills** that turn Google’s SRE literature into workflows you can run in chat: design SLIs/SLOs from critical user journeys, run chaos engagements, prepare for seasonal peaks, cut pager noise, manage incidents, review resilience, ship canaries, adopt AI ops safely, and more.
 
 This is not a book summary dump. Each skill is an **agent playbook** — principles, step-by-step workflow, decision rules, output template, anti-patterns, and links back to the canonical chapter.
 
@@ -14,10 +14,13 @@ Google’s SRE books are excellent — and long. When you are in Cursor mid-inci
 
 | Pain | What this pack does |
 |------|---------------------|
-| “We should set SLOs” | `sli-slo-design` + SLO template → draft you can socialize |
+| “We should set SLOs” | `sli-slo-design` interviews CUJs first, then drafts measurable SLIs |
+| “Run chaos / game day” | `chaos-engineering` → hypothesis, blast radius, basics before cleverness |
+| “Holiday / BFCM ready?” | `seasonal-peak-readiness` → dependency scorecard + GO/NO-GO |
 | On-call is drowning | `alert-noise-reduction` + `pager-hygiene` → ranked fix plan |
 | Incident chaos | `incident-management` + state-doc template → roles and cadence |
 | Design review vibes | `nalsd-system-design` / `cascading-failures` → numbers + failure modes |
+| Complex control failures | `safety-engineering-stpa-cast` → STAMP/STPA prep + UCAs |
 | “Can AI auto-remediate?” | `ai-supports-sre` → autonomy levels + guardrails |
 | New SRE hire | `learning-path-sre` + aspiring path → 6-week curriculum |
 
@@ -106,7 +109,7 @@ Design goals: tactical, under ~500 lines, progressive disclosure via `reference.
 
 ---
 
-## Skill map (all 55)
+## Skill map (all 57)
 
 Counts by domain:
 
@@ -114,7 +117,7 @@ Counts by domain:
 |--------|------:|-------|
 | Foundations | 13 | Risk, SLOs, monitoring, alerting, toil, math |
 | Operations | 9 | On-call, incidents, crisis, learning, safety science |
-| Resilience | 9 | Load, overload, cascades, capacity, data, NALSD |
+| Resilience | 11 | Load, overload, cascades, capacity, peaks, chaos, data, NALSD |
 | Delivery | 8 | Release, canary, config, testing, automation, platforms |
 | Security | 3 | Secure+reliable design, DR, security IR |
 | AI & modern | 4 | AI↔SRE, cloud reliability, constrained orgs |
@@ -127,7 +130,7 @@ Counts by domain:
 | `sre-foundations` | Explain what SRE is; start a charter |
 | `value-of-reliability` | Pitch reliability ROI to leaders/finance |
 | `embracing-risk` | Push back on 100% / pick a real target |
-| `sli-slo-design` | Define good/total SLIs and targets |
+| `sli-slo-design` | Elicit CUJs; define good/valid/null SLIs and targets |
 | `error-budget-policy` | Decide what happens when budget burns |
 | `composing-slos` | Multiply path reliability across deps |
 | `availability-math` | Turn nines into minutes and bad-event budgets |
@@ -149,7 +152,7 @@ Counts by domain:
 | `emergency-response` | Stop-the-bleeding play under pager |
 | `crisis-management` | Org-wide / security+reliability crises |
 | `learning-from-incidents` | Blameless postmortems + action tracking |
-| `safety-engineering-stpa-cast` | STAMP/STPA/CAST for complex failures |
+| `safety-engineering-stpa-cast` | STAMP/STPA/CAST prep, UCAs, control-loop hazards |
 | `outage-tracking` | Trends for planning, not blame scorecards |
 
 ### Resilience & design
@@ -161,6 +164,8 @@ Counts by domain:
 | `handling-overload` | Shed, throttle, bound queues |
 | `cascading-failures` | Break amplifying loops |
 | `capacity-planning` | Demand ranges, failure domains, AI fleets |
+| `seasonal-peak-readiness` | Holiday/seasonality dependency scorecard + GO/NO-GO |
+| `chaos-engineering` | Journey-linked chaos: hypothesis, blast radius, remediations |
 | `data-integrity` | RPO/RTO/RWO, restore tests |
 | `data-pipelines` | Freshness / completeness / correctness SLIs |
 | `nalsd-system-design` | Quantitative design / interview / RFC |
@@ -219,11 +224,29 @@ Use these as multi-step prompts.
 ### New service reliability baseline
 
 ```text
-1) sli-slo-design → draft SLOs for the critical user journeys
+1) sli-slo-design → interview CUJs, then draft good/valid/null SLIs
 2) error-budget-policy → freeze / postmortem rules
 3) alerting-on-slos → fast + slow burn
 4) pager-hygiene → runbooks on every page
 5) reliable-launches → checklist before GA
+```
+
+### Chaos / resilience rehearsal
+
+```text
+1) sli-slo-design → steady-state metrics for the CUJ
+2) safety-engineering-stpa-cast → control loops / UCAs (optional but strong)
+3) chaos-engineering → RoE, basics bar, hypotheses, blast matrix
+4) designing-for-resilience / cascading-failures → turn findings into constraints
+```
+
+### Seasonal / holiday peak
+
+```text
+1) seasonal-peak-readiness → demand vs proven peak + dependency scorecard
+2) capacity-planning → headroom and failure domains
+3) chaos-engineering → dry-run top cliffs
+4) disaster-planning → war room, freeze, prestaged access
 ```
 
 ### Noisy on-call recovery
@@ -363,7 +386,7 @@ See [`AGENTS.md`](AGENTS.md) and [`llmReadme.md`](llmReadme.md) for agent-orient
 **Is this official Google content?**  
 No. It teaches agents/humans how to *apply* public Google SRE ideas.
 
-**Do I need all 55 skills loaded?**  
+**Do I need all 57 skills loaded?**  
 No. Cursor matches by description. Keep the pack; invoke what you need. For a slim install, copy only the skill folders you care about.
 
 **Will Book 2e chapter URLs work for free?**  

@@ -1,12 +1,12 @@
 # Skill catalog
 
-**55 skills** in `.cursor/skills/`. Invoke by asking Cursor to use the skill name, or by describing the task (descriptions are written for discovery).
+**57 skills** in `.cursor/skills/`. Invoke by asking Cursor to use the skill name, or by describing the task (descriptions are written for discovery).
 
 | Domain | Count |
 |--------|------:|
 | foundations | 13 |
 | operations | 9 |
-| resilience | 9 |
+| resilience | 11 |
 | delivery | 8 |
 | security | 3 |
 | ai | 4 |
@@ -88,7 +88,7 @@ Apply Google SRE simplicity principles to design and operations: reduce essentia
 
 ### `sli-slo-design`
 
-Design customer-centric SLIs and SLOs using Google SRE guidance: good/total event ratios, availability/latency/freshness/correctness/completeness, critical user journeys, and iterative targets. Use when creating or revising SLIs/SLOs, writing SLO docs, or choosing what to measure.
+Design customer-centric SLIs and SLOs from critical user journeys using Google SRE guidance: elicit CUJs, define good/total/null events, pick measurement points, set foundational targets, and draft SLO docs. Use when creating or revising SLIs/SLOs, writing SLO docs, or choosing what to measure.
 
 - **Sources:** SRE Book 1e Ch4; Workbook Ch2–3 + App A; SRE Book 2e Ch8
 - **Path:** `.cursor/skills/sli-slo-design/SKILL.md`
@@ -169,7 +169,7 @@ Establish pager hygiene standards: what deserves a page, runbook links, ownershi
 
 ### `safety-engineering-stpa-cast`
 
-Apply STAMP/STPA/CAST safety engineering methods from SRE Book 2e for hazard analysis and richer postmortems beyond linear root cause. Use for complex incident learning and proactive hazard analysis.
+Apply STAMP/STPA/CAST safety engineering for hazard analysis and richer postmortems: model control loops, unsafe control actions, process-model flaws, and feedback blind spots beyond linear root cause. Use for complex incident learning, proactive change safety, and preparing STAMP-ready evidence.
 
 - **Sources:** SRE Book 2e Ch12
 - **Path:** `.cursor/skills/safety-engineering-stpa-cast/SKILL.md`
@@ -180,7 +180,7 @@ Apply STAMP/STPA/CAST safety engineering methods from SRE Book 2e for hazard ana
 
 ### `capacity-planning`
 
-Plan capacity the modern Google SRE way: demand forecasting, uncertainty, failure domains, efficiency, and AI-era accelerator constraints. Use for capacity reviews, launches, and resource risk.
+Plan capacity the modern Google SRE way: demand forecasting, uncertainty, failure domains, shared-dependency cliffs, efficiency, and AI-era accelerator constraints. Use for capacity reviews, launches, seasonal peaks, and resource risk.
 
 - **Sources:** SRE Book 2e Ch15; SRE Book 1e (related load chapters)
 - **Path:** `.cursor/skills/capacity-planning/SKILL.md`
@@ -191,6 +191,13 @@ Detect and break cascading failures: latency death spirals, retry storms, shared
 
 - **Sources:** SRE Book 1e Ch22; SRE Book 2e Ch17
 - **Path:** `.cursor/skills/cascading-failures/SKILL.md`
+
+### `chaos-engineering`
+
+Design and run chaos / resilience experiments the Google Cloud + Principles of Chaos way: CUJ steady-state, hypotheses, blast radius, basics-before-cleverness, dry/isolated first, evidence ladders, and remediations. Use for chaos planning, fault injection, game days, or blast-radius reviews.
+
+- **Sources:** SRE Book 1e Ch17 (testing themes); SRE Book 2e Ch14/17; Google Cloud chaos engineering guidance; Principles of Chaos Engineering
+- **Path:** `.cursor/skills/chaos-engineering/SKILL.md`
 
 ### `data-integrity`
 
@@ -240,6 +247,13 @@ Practice Non-Abstract Large System Design (NALSD): quantitative design with back
 
 - **Sources:** Workbook Ch12
 - **Path:** `.cursor/skills/nalsd-system-design/SKILL.md`
+
+### `seasonal-peak-readiness`
+
+Prepare for holidays, seasonality, and campaign peaks: dependency scorecards, proven-vs-forecast volume, freeze/war-room discipline, staggered scale, and GO/NO-GO abort criteria. Use for Black Friday/Cyber Monday, year-end, or any correlated traffic surge readiness review.
+
+- **Sources:** SRE Book 2e Ch15 (capacity); SRE Book 1e Ch21–22 (overload/cascades); SRE Book 2e Ch17 (resilience design); Building Secure & Reliable Systems (disaster prestaging themes)
+- **Path:** `.cursor/skills/seasonal-peak-readiness/SKILL.md`
 
 ---
 

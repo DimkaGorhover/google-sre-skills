@@ -61,6 +61,13 @@ Do not hand-edit generated `SKILL.md` unless also updating the Python definition
 - Cross-link `related` skills by exact directory name.
 - Keep `SKILL.md` under ~500 lines.
 
+## Notable skill contracts (agents)
+
+- `sli-slo-design`: **elicit CUJs before inventing SLIs**; good/valid/null semantics; foundational targets.
+- `chaos-engineering`: journey steady-state + RoE; basics-before-cleverness; evidence ladder; dry/isolated default.
+- `seasonal-peak-readiness`: dependency scorecard; deps-before-callers; GO/CONDITIONAL/NO-GO.
+- `safety-engineering-stpa-cast`: collect prep inputs; four UCA types; process-model / feedback blind spots.
+
 ## Non-goals
 
 - Not an employer-specific playbook (no hardcoding of private tools or internal wiki IDs).
