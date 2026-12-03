@@ -15,7 +15,7 @@ Google’s SRE books are excellent — and long. When you are in Cursor mid-inci
 | Pain | What this pack does |
 |------|---------------------|
 | “We should set SLOs” | `sli-slo-design` interviews CUJs first, then drafts measurable SLIs |
-| “Run chaos / game day” | `chaos-engineering` → hypothesis, blast radius, basics before cleverness |
+| “Plan chaos / game day” | `chaos-engineering` → RoE+ROI intake, dependency graph, dry plan (no live faults) |
 | “Holiday / BFCM ready?” | `seasonal-peak-readiness` → dependency scorecard + GO/NO-GO |
 | On-call is drowning | `alert-noise-reduction` + `pager-hygiene` → ranked fix plan |
 | Incident chaos | `incident-management` + state-doc template → roles and cadence |
@@ -165,7 +165,7 @@ Counts by domain:
 | `cascading-failures` | Break amplifying loops |
 | `capacity-planning` | Demand ranges, failure domains, AI fleets |
 | `seasonal-peak-readiness` | Holiday/seasonality dependency scorecard + GO/NO-GO |
-| `chaos-engineering` | Journey-linked chaos: hypothesis, blast radius, remediations |
+| `chaos-engineering` | Dry Chaos planning: RoE/ROI, evidence graph, plans only (no execution) |
 | `data-integrity` | RPO/RTO/RWO, restore tests |
 | `data-pipelines` | Freshness / completeness / correctness SLIs |
 | `nalsd-system-design` | Quantitative design / interview / RFC |
@@ -231,14 +231,17 @@ Use these as multi-step prompts.
 5) reliable-launches → checklist before GA
 ```
 
-### Chaos / resilience rehearsal
+### Chaos / resilience rehearsal (planning)
 
 ```text
-1) sli-slo-design → steady-state metrics for the CUJ
-2) safety-engineering-stpa-cast → control loops / UCAs (optional but strong)
-3) chaos-engineering → RoE, basics bar, hypotheses, blast matrix
-4) designing-for-resilience / cascading-failures → turn findings into constraints
+1) sli-slo-design → steady-state metrics for the CUJ (ask if missing)
+2) chaos-engineering → RoE + ROI intake; evidence-backed deps; dry plan only
+3) safety-engineering-stpa-cast → control loops / UCAs when evidence supports it
+4) designing-for-resilience / cascading-failures → constraints from predicted risks
+# Live faults require a separate authorized executor — this pack does not run them
 ```
+
+Portable contracts: [`docs/chaos/`](docs/chaos/) · [`docs/skill-foundations/`](docs/skill-foundations/).
 
 ### Seasonal / holiday peak
 
@@ -321,23 +324,22 @@ Copy-paste artifacts in [`docs/templates/`](docs/templates/):
 
 ```text
 google-sre-skills/
-├── .cursor/skills/           # 55 invocable skills (SKILL.md + reference.md)
+├── .cursor/skills/           # invocable skills (SKILL.md + reference.md)
 ├── docs/
 │   ├── CATALOG.md            # human catalog
 │   ├── catalog.json          # machine index
 │   ├── SOURCE-MAP.md         # book chapter → skill
 │   ├── learning-paths/       # aspiring / practitioner / leader
-│   └── templates/            # operational markdown templates
-├── scripts/
-│   ├── generate_skills.py    # definitions → SKILL.md
-│   ├── skills_data_ext.py    # bulk skill definitions
-│   ├── build_docs.py         # catalog.json → CATALOG.md
-│   └── validate_skills.py    # frontmatter + related-skill checks
+│   ├── templates/            # operational markdown templates
+│   ├── chaos/                # Dry Chaos planning contracts (no executor)
+│   └── skill-foundations/    # portable capabilities + telemetry semantics
 ├── README.md                 # you are here
 ├── llmReadme.md              # architecture notes for agents
 ├── AGENTS.md                 # contribution rules for agents
 └── LICENSE
 ```
+
+This published pack is **skills + docs only** (Markdown / YAML / JSON). No executable code ships in the repo.
 
 ---
 
@@ -349,35 +351,29 @@ google-sre-skills/
 4. **Agent-discoverable** — third-person descriptions with clear WHAT + WHEN.  
 5. **Composable** — `related` links and playbook chains above.  
 6. **Safe by default** — especially AI/automation: humans own irreversible actions.  
-7. **Regenerable** — edit Python definitions, don’t hand-drift fifty markdown files.
+7. **Docs as the package** — edit `.cursor/skills/*/SKILL.md` and `docs/` directly; do not add runtime code.
 
 ---
 
 ## Develop / contribute
 
-```bash
-# After editing skill definitions:
-python3 scripts/generate_skills.py
-python3 scripts/build_docs.py
-python3 scripts/validate_skills.py   # must print OK
-```
+**Add or change a skill**
 
-**Add a skill**
-
-1. Append a `skill(...)` entry in `scripts/generate_skills.py` or `scripts/skills_data_ext.py`.  
-2. Regenerate + validate.  
+1. Edit `.cursor/skills/<name>/SKILL.md` (and `reference.md`).  
+2. Update [`docs/catalog.json`](docs/catalog.json) + [`docs/CATALOG.md`](docs/CATALOG.md) if the skill is new or the description changed.  
 3. Update [`docs/SOURCE-MAP.md`](docs/SOURCE-MAP.md) if it maps a new chapter.  
 4. Optionally add it to a learning path.
 
-See [`AGENTS.md`](AGENTS.md) and [`llmReadme.md`](llmReadme.md) for agent-oriented contribution detail.
+See [`AGENTS.md`](AGENTS.md), [`CONTRIBUTING.md`](CONTRIBUTING.md), and [`llmReadme.md`](llmReadme.md).
 
 ### Quality bar for new skills
 
 - Concrete workflow (≥5 steps) and an output template  
 - At least one decision fork and three anti-patterns  
-- Real related skill names (validator checks this)  
+- Real related skill names  
 - Description ≤1024 chars, includes trigger phrases  
 - No secrets, no customer data, no verbatim book text  
+- No Python / scripts / executables in the published tree
 
 ---
 

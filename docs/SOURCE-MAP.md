@@ -107,7 +107,10 @@
 
 | Resource | Skill(s) |
 |----------|----------|
-| [Principles of Chaos Engineering](https://principlesofchaos.org/) | `chaos-engineering` |
-| [Getting started with chaos engineering (Google Cloud)](https://cloud.google.com/blog/products/devops-sre/getting-started-with-chaos-engineering) | `chaos-engineering` |
+| [Principles of Chaos Engineering](https://principlesofchaos.org/) | `chaos-engineering` (engineering reference) |
+| [Getting started with chaos engineering (Google Cloud)](https://cloud.google.com/blog/products/devops-sre/getting-started-with-chaos-engineering) | `chaos-engineering` (engineering reference) |
+| [AWS FIS stop conditions](https://docs.aws.amazon.com/fis/latest/userguide/stop-conditions.html) | `chaos-engineering` (abort-gate design reference) |
+| Project Dry Chaos planning docs (`docs/chaos/`) | `chaos-engineering` (project-specific; not vendor-endorsed) |
+| `docs/skill-foundations/*` | All skills (capability binding + telemetry semantics) |
 | Crisis management | `crisis-management` |
 | Security incident aftermath | `security-incident-response` |

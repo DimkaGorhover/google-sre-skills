@@ -29,7 +29,7 @@ description: >-
 1. Gather STAMP prep inputs (extras): CUJs/losses, controllers, actuators, sensors, recent incidents, scale/automation paths.
 2. Scope losses of interest in user terms (data loss, failed send, unusable UI, stalled pipeline).
 3. Draw the control structure for one CUJ: who commands what, through which actuator, with which feedback.
-4. List process-model assumptions (what the controller believes is true) and where feedback can lie (green HC, wrong 404, lagging metrics).
+4. List process-model assumptions (what the controller believes is true) and where feedback can lie (green health check, wrong 404, lagging metrics).
 5. Enumerate unsafe control actions (UCAs) for each control action: not provided / provided incorrectly / wrong timing / stopped too soon or applied too long.
 6. Build causal scenarios that combine UCA + context (migration, peak load, deploy, shared fate).
 7. Translate into enforceable constraints: timeouts, isolation, feedback signals, abort criteria, runbook checks.
@@ -114,6 +114,7 @@ Use CAST to improve the next STPA, not to blame individuals.
 
 ## Agent notes
 
-- Prefer live data (metrics, tickets, pages) over generic advice.
+- Prefer authorized evidence (metrics, tickets, pages, exports) over generic advice; if material evidence is missing, ask and label MISSING/UNKNOWN — never invent.
 - Cite which Google SRE source informed a recommendation when useful.
-- Keep outputs tactical: decisions, owners, next actions.
+- Keep outputs tactical: decisions, owners, next actions, explicit gaps.
+

@@ -194,9 +194,9 @@ Detect and break cascading failures: latency death spirals, retry storms, shared
 
 ### `chaos-engineering`
 
-Design and run chaos / resilience experiments the Google Cloud + Principles of Chaos way: CUJ steady-state, hypotheses, blast radius, basics-before-cleverness, dry/isolated first, evidence ladders, and remediations. Use for chaos planning, fault injection, game days, or blast-radius reviews.
+Plan Dry Chaos / resilience engagements safely: intake RoE and ROI, discover evidence-backed dependencies, design falsifiable hypotheses, and produce auditable experiment plans without executing faults. Use for chaos planning, game days, blast-radius reviews, or readiness before any isolated/nonprod/prod run.
 
-- **Sources:** SRE Book 1e Ch17 (testing themes); SRE Book 2e Ch14/17; Google Cloud chaos engineering guidance; Principles of Chaos Engineering
+- **Sources:** SRE Book 1e Ch17 (testing themes); SRE Book 2e Ch14/17; Google Cloud chaos engineering guidance; Principles of Chaos Engineering; Project Dry Chaos methodology (planning-only; not vendor-endorsed)
 - **Path:** `.cursor/skills/chaos-engineering/SKILL.md`
 
 ### `data-integrity`

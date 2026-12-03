@@ -30,7 +30,7 @@ description: >-
 1. Define the peak window, CUJs, and success metrics (tie to `sli-slo-design` / SLOs).
 2. Build a demand table: current baseline vs last proven peak vs stress (+X%).
 3. Build a dependency scorecard: config/limit, live peak, headroom, simultaneous-scale risk (GO/NO-GO).
-4. List collision math: which callers share RDS, Dynamo, MSK connections, thrift pools, partition ceilings.
+4. List collision math: which callers share the same primary datastore, cache, message-bus connections, RPC pools, or partition ceilings.
 5. Sequence work: fix blockers → freeze risky change → stagger floor raises → soft-ramp unproven paths.
 6. Prestaged ops: war room roster, dashboards, abort thresholds, comms, rollback owners (`disaster-planning`).
 7. Optional: chaos/game-day the top cliffs in dry/isolated mode (`chaos-engineering`).
@@ -100,6 +100,7 @@ description: >-
 
 ## Agent notes
 
-- Prefer live data (metrics, tickets, pages) over generic advice.
+- Prefer authorized evidence (metrics, tickets, pages, exports) over generic advice; if material evidence is missing, ask and label MISSING/UNKNOWN — never invent.
 - Cite which Google SRE source informed a recommendation when useful.
-- Keep outputs tactical: decisions, owners, next actions.
+- Keep outputs tactical: decisions, owners, next actions, explicit gaps.
+

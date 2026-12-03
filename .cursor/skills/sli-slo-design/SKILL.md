@@ -153,6 +153,7 @@ Workbook pattern: e.g. 90% < 400ms AND 99% < 850ms — separate budgets and burn
 
 ## Agent notes
 
-- Prefer live data (metrics, tickets, pages) over generic advice.
+- Prefer authorized evidence (metrics, tickets, pages, exports) over generic advice; if material evidence is missing, ask and label MISSING/UNKNOWN — never invent.
 - Cite which Google SRE source informed a recommendation when useful.
-- Keep outputs tactical: decisions, owners, next actions.
+- Keep outputs tactical: decisions, owners, next actions, explicit gaps.
+

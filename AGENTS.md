@@ -6,14 +6,22 @@ Keep this the most complete, tactical Google-SRE-aligned Cursor skill pack. Pref
 
 ## Rules
 
-1. **Generate, don’t drift** — edit `scripts/generate_skills.py` / `skills_data_ext.py`, then regenerate.
-2. **Validate** — `python3 scripts/validate_skills.py` must pass before commit.
-3. **Cite sources** — map skills to Book 1e / Workbook / Book 2e / BSRS.
-4. **No secrets** — no API keys, no customer data in examples.
-5. **No verbatim book dumps** — original tactical instructions; link to Google pages.
-6. **Descriptions are discovery UX** — third person, WHAT + WHEN, trigger terms.
-7. **Related skills** must use real directory names.
-8. After structural changes, update `llmReadme.md` and `docs/SOURCE-MAP.md` if needed.
+1. **Skills + docs only** — the published tree is Markdown / YAML / JSON. Do **not** add or commit Python, shells, or other executables.
+2. **Edit skills in place** — `.cursor/skills/<name>/SKILL.md` and `reference.md` are the source of truth.
+3. **Keep indexes in sync** — update `docs/catalog.json`, `docs/CATALOG.md`, and `docs/SOURCE-MAP.md` when adding/renaming skills.
+4. **Cite sources** — map skills to Book 1e / Workbook / Book 2e / BSRS.
+5. **No secrets** — no API keys, no customer data in examples.
+6. **No verbatim book dumps** — original tactical instructions; link to Google pages.
+7. **Descriptions are discovery UX** — third person, WHAT + WHEN, trigger terms.
+8. **Related skills** must use real directory names.
+9. After structural changes, update `llmReadme.md` if needed.
+10. **Ask, don’t invent** — skills must elicit missing RoE/CUJ/SLO/topology evidence and label `MISSING`/`UNKNOWN`.
+11. **Portable capabilities** — prefer `docs/skill-foundations/capability-discovery.md` over hard-coded vendor tools.
+12. **Chaos is planning-only** — never claim live execution authority from the skill alone.
+
+## Local maintainer tooling (optional, never publish)
+
+Generators/linters may exist only in a **gitignored** local `scripts/` / `tests/` tree for the maintainer. They must not be added to git or pushed.
 
 ## When user asks for new coverage
 
