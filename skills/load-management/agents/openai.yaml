@@ -1,0 +1,3 @@
+interface:
+  display_name: "Load Management"
+  short_description: "Load balancing and health-checked traffic management"

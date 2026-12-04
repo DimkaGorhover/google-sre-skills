@@ -1,0 +1,3 @@
+interface:
+  display_name: "Distributed Consensus"
+  short_description: "Reason about Paxos/Raft reliability and failure modes"

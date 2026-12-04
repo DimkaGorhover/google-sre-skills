@@ -1,0 +1,3 @@
+interface:
+  display_name: "Alert Noise Reduction"
+  short_description: "Diagnose and cut noisy, unactionable pages"

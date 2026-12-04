@@ -1,0 +1,3 @@
+interface:
+  display_name: "Availability Math"
+  short_description: "Nines, downtime budgets and error-budget arithmetic"

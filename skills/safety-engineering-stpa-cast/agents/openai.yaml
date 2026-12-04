@@ -1,0 +1,3 @@
+interface:
+  display_name: "STPA and CAST Safety Engineering"
+  short_description: "Hazard analysis and CAST-style postmortems"

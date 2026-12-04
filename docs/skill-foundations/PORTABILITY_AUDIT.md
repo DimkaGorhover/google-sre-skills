@@ -8,17 +8,17 @@
 
 | File | Original | Replacement / action | Rationale |
 |------|----------|----------------------|-----------|
-| `.cursor/skills/chaos-engineering/SKILL.md` | Workflow step “Execute…”; “HC” ambiguity | Planning-only DRY_ANALYSIS; “health check”; docs/chaos/* | Feedback: no invent; no fake execution authority |
-| `.cursor/skills/seasonal-peak-readiness/SKILL.md` | Vendor datastore product names as required language | Shared datastore / message-bus / RPC pools | Semantic deps, not vendor lock |
-| `.cursor/skills/safety-engineering-stpa-cast/SKILL.md` | “green HC” | “green health check” | Avoid vendor-tool alias confusion |
+| `skills/chaos-engineering/SKILL.md` | Workflow step “Execute…”; “HC” ambiguity | Planning-only DRY_ANALYSIS; “health check”; skills/chaos-engineering/contracts/* | Feedback: no invent; no fake execution authority |
+| `skills/seasonal-peak-readiness/SKILL.md` | Vendor datastore product names as required language | Shared datastore / message-bus / RPC pools | Semantic deps, not vendor lock |
+| `skills/safety-engineering-stpa-cast/SKILL.md` | “green HC” | “green health check” | Avoid vendor-tool alias confusion |
 | Skills generally | No hard vendor-tool deps found in pack | Keep citations-only policy | §10.1 |
-| New | — | `docs/skill-foundations/*` | Shared capability + telemetry + evidence |
+| New | — | `skills/chaos-engineering/foundations/*` | Shared capability + telemetry + evidence |
 | Repo policy | Generator/scripts in published tree | gitignore local `scripts/` / `*.py`; skills+docs only | Skill pack is not a code package |
 
 ## Intentional exceptions
 
 - Literature URLs naming Google / AWS FIS / Principles of Chaos (engineering references, not runtime deps).
-- Optional `docs/skill-foundations/adapters/` for future provider examples.
+- Optional `skills/chaos-engineering/foundations/adapters/` for future provider examples.
 - Example text may say “FIS-style” as a fault class label in fictional blocked-prod story.
 
 ## Residual gaps

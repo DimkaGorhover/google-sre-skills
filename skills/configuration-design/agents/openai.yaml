@@ -1,0 +1,3 @@
+interface:
+  display_name: "Configuration Design"
+  short_description: "Design safe, validated configuration systems"

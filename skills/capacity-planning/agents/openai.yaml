@@ -1,0 +1,3 @@
+interface:
+  display_name: "Capacity Planning"
+  short_description: "Forecast demand and plan capacity under uncertainty"

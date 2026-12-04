@@ -1,0 +1,3 @@
+interface:
+  display_name: "Canarying Releases"
+  short_description: "Design canaries with metrics and abort criteria"

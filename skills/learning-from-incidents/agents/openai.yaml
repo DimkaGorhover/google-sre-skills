@@ -1,0 +1,3 @@
+interface:
+  display_name: "Learning from Incidents"
+  short_description: "Blameless postmortems with systemic action items"

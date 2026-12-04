@@ -1,0 +1,37 @@
+{
+  "name": "google-sre-skills",
+  "version": "1.0.0",
+  "description": "57 tactical agent skills that turn Google's SRE books into runnable workflows: SLIs/SLOs, burn-rate alerting, incidents, postmortems, on-call, capacity, chaos planning, launches and more.",
+  "author": {
+    "name": "mawero83",
+    "url": "https://github.com/mawero83"
+  },
+  "homepage": "https://github.com/DimkaGorhover/google-sre-skills",
+  "repository": "https://github.com/DimkaGorhover/google-sre-skills",
+  "license": "MIT",
+  "keywords": [
+    "sre",
+    "site-reliability-engineering",
+    "slo",
+    "incident-management",
+    "on-call",
+    "chaos-engineering",
+    "google-sre"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Google SRE Skills",
+    "shortDescription": "Google SRE practices as runnable agent workflows",
+    "longDescription": "57 tactical agent skills that turn Google's SRE books into runnable workflows: SLIs/SLOs, burn-rate alerting, incidents, postmortems, on-call, capacity, chaos planning, launches and more.",
+    "developerName": "mawero83",
+    "websiteURL": "https://github.com/DimkaGorhover/google-sre-skills",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Design SLIs and SLOs for this service from its critical user journeys"
+    ]
+  }
+}

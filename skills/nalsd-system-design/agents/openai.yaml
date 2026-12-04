@@ -1,0 +1,3 @@
+interface:
+  display_name: "NALSD System Design"
+  short_description: "Non-abstract large system design with real numbers"

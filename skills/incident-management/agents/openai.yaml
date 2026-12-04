@@ -1,0 +1,3 @@
+interface:
+  display_name: "Incident Management"
+  short_description: "Run incidents with clear roles and lifecycle"

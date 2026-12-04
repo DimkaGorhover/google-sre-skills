@@ -1,0 +1,3 @@
+interface:
+  display_name: "Designing for Resilience"
+  short_description: "Resilient design: rollouts, failure domains, depth"

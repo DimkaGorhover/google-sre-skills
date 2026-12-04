@@ -1,0 +1,3 @@
+interface:
+  display_name: "Handling Overload"
+  short_description: "Load shedding, throttling and graceful degradation"

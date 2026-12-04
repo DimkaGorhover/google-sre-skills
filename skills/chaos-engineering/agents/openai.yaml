@@ -1,0 +1,3 @@
+interface:
+  display_name: "Chaos Engineering"
+  short_description: "Plan dry-run chaos experiments without executing faults"

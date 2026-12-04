@@ -1,0 +1,3 @@
+interface:
+  display_name: "Outage Tracking"
+  short_description: "Track outages for trends and planning inputs"

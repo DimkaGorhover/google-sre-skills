@@ -1,0 +1,3 @@
+interface:
+  display_name: "SLI and SLO Design"
+  short_description: "Design SLIs and SLOs from critical user journeys"

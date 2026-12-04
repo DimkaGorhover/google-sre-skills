@@ -1,0 +1,20 @@
+{
+  "name": "google-sre-skills",
+  "interface": {
+    "displayName": "Google SRE Skills"
+  },
+  "plugins": [
+    {
+      "name": "google-sre-skills",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

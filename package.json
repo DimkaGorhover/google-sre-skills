@@ -1,0 +1,22 @@
+{
+  "name": "google-sre-skills",
+  "version": "1.0.0",
+  "description": "57 tactical agent skills that turn Google's SRE books into runnable workflows: SLIs/SLOs, burn-rate alerting, incidents, postmortems, on-call, capacity, chaos planning, launches and more.",
+  "keywords": [
+    "pi-package",
+    "agent-skills",
+    "sre"
+  ],
+  "license": "MIT",
+  "author": "mawero83",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DimkaGorhover/google-sre-skills.git"
+  },
+  "private": true,
+  "pi": {
+    "skills": [
+      "./skills"
+    ]
+  }
+}

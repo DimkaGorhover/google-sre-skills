@@ -1,0 +1,3 @@
+interface:
+  display_name: "Anomaly Detection"
+  short_description: "Baselines and anomaly detection for SRE signals"

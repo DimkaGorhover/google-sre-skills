@@ -1,0 +1,3 @@
+interface:
+  display_name: "Alerting on SLOs"
+  short_description: "Multi-window burn-rate alerts from your SLOs"

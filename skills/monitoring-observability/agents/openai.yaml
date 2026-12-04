@@ -1,0 +1,3 @@
+interface:
+  display_name: "Monitoring & Observability"
+  short_description: "Golden signals and observability design"

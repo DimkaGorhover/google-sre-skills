@@ -1,0 +1,3 @@
+interface:
+  display_name: "Operational Overload"
+  short_description: "Detect and recover from interrupt and pager overload"

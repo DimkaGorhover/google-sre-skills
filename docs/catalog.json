@@ -4,8 +4,8 @@
     "domain": "foundations",
     "description": "Teach and apply core Google SRE foundations: reliability as a feature, software engineering applied to operations, sociotechnical systems, and when SRE is the right model. Use when onboarding SREs, explaining what SRE is, framing reliability work, or starting a learning path.",
     "sources": [
-      "SRE Book 1e Ch1\u20132",
-      "SRE Book 2e Ch1\u20133",
+      "SRE Book 1e Ch1–2",
+      "SRE Book 2e Ch1–3",
       "Workbook Ch1"
     ]
   },
@@ -32,7 +32,7 @@
     "description": "Design customer-centric SLIs and SLOs from critical user journeys using Google SRE guidance: elicit CUJs, define good/total/null events, pick measurement points, set foundational targets, and draft SLO docs. Use when creating or revising SLIs/SLOs, writing SLO docs, or choosing what to measure.",
     "sources": [
       "SRE Book 1e Ch4",
-      "Workbook Ch2\u20133 + App A",
+      "Workbook Ch2–3 + App A",
       "SRE Book 2e Ch8"
     ]
   },
@@ -43,7 +43,7 @@
     "sources": [
       "Workbook App B",
       "Workbook Ch2",
-      "SRE Book 1e Ch3\u20134"
+      "SRE Book 1e Ch3–4"
     ]
   },
   {
@@ -133,7 +133,7 @@
   {
     "name": "incident-management",
     "domain": "operations",
-    "description": "Run Google-style incident management: roles (IC, comms, ops), severity, lifecycle detection\u2192triage\u2192investigate\u2192mitigate\u2192resolve\u2192learn, and state documents. Use for live incidents and process design.",
+    "description": "Run Google-style incident management: roles (IC, comms, ops), severity, lifecycle detection→triage→investigate→mitigate→resolve→learn, and state documents. Use for live incidents and process design.",
     "sources": [
       "SRE Book 1e Ch14 + App C",
       "Workbook Ch9",
@@ -152,9 +152,9 @@
   {
     "name": "crisis-management",
     "domain": "operations",
-    "description": "Manage organizational crises spanning reliability and security: prestaging, crisis comms, cross-functional command, and aftermath \u2014 from Building Secure & Reliable Systems. Use for wide-impact disasters and security crises.",
+    "description": "Manage organizational crises spanning reliability and security: prestaging, crisis comms, cross-functional command, and aftermath — from Building Secure & Reliable Systems. Use for wide-impact disasters and security crises.",
     "sources": [
-      "Building Secure & Reliable Systems Ch16\u201318"
+      "Building Secure & Reliable Systems Ch16–18"
     ]
   },
   {
@@ -164,7 +164,7 @@
     "sources": [
       "SRE Book 1e Ch15 + App D",
       "Workbook Ch10",
-      "SRE Book 2e Ch11\u201312"
+      "SRE Book 2e Ch11–12"
     ]
   },
   {
@@ -190,7 +190,7 @@
     "description": "Design resilient products using Google SRE 2e principles: progressive rollout, defense in depth, failure domains, overload controls, data resilience, and emergency modes. Use for architecture reviews and reliability design decisions.",
     "sources": [
       "SRE Book 2e Ch17",
-      "SRE Book 1e Ch21\u201322"
+      "SRE Book 1e Ch21–22"
     ]
   },
   {
@@ -198,7 +198,7 @@
     "domain": "resilience",
     "description": "Apply load balancing and load management practices from Google SRE: frontend and datacenter LB concepts, healthy traffic shaping, and Workbook load guidance. Use when designing traffic systems or fixing imbalanced load.",
     "sources": [
-      "SRE Book 1e Ch19\u201320",
+      "SRE Book 1e Ch19–20",
       "Workbook Ch11"
     ]
   },
@@ -285,15 +285,15 @@
   {
     "name": "configuration-design",
     "domain": "delivery",
-    "description": "Design safe configuration systems: validation, separation of config/code risks, rollout of config, and avoiding dangerous defaults \u2014 from the SRE Workbook. Use for config platform design and config-caused outages.",
+    "description": "Design safe configuration systems: validation, separation of config/code risks, rollout of config, and avoiding dangerous defaults — from the SRE Workbook. Use for config platform design and config-caused outages.",
     "sources": [
-      "Workbook Ch14\u201315"
+      "Workbook Ch14–15"
     ]
   },
   {
     "name": "testing-for-reliability",
     "domain": "delivery",
-    "description": "Build a reliability testing strategy: unit\u2192integration\u2192canary\u2192fault injection\u2192DR, plus emergent agentic testing themes from SRE Book 2e. Use when improving test strategy for production confidence.",
+    "description": "Build a reliability testing strategy: unit→integration→canary→fault injection→DR, plus emergent agentic testing themes from SRE Book 2e. Use when improving test strategy for production confidence.",
     "sources": [
       "SRE Book 1e Ch17",
       "SRE Book 2e Ch14"
@@ -302,7 +302,7 @@
   {
     "name": "software-engineering-in-sre",
     "domain": "delivery",
-    "description": "Balance software engineering and operations in SRE: project selection, production excellence software, and avoiding pure ticket hell \u2014 from Google SRE. Use when planning SRE roadmaps and engineering allocation.",
+    "description": "Balance software engineering and operations in SRE: project selection, production excellence software, and avoiding pure ticket hell — from Google SRE. Use when planning SRE roadmaps and engineering allocation.",
     "sources": [
       "SRE Book 1e Ch18",
       "SRE Book 2e Ch13"
@@ -329,7 +329,7 @@
   {
     "name": "platform-engineering-sre",
     "domain": "delivery",
-    "description": "Apply platform engineering through an SRE lens: paved paths, guardrails, cognitive load, and shift-down \u2014 from SRE Book 2e. Use when building internal platforms and developer reliability paths.",
+    "description": "Apply platform engineering through an SRE lens: paved paths, guardrails, cognitive load, and shift-down — from SRE Book 2e. Use when building internal platforms and developer reliability paths.",
     "sources": [
       "SRE Book 2e Ch18"
     ]
@@ -354,16 +354,16 @@
   {
     "name": "security-incident-response",
     "domain": "security",
-    "description": "Respond to security crises with reliability in mind: contain, communicate, preserve evidence, eradicate, and recover \u2014 coordinated with SRE incident process. Use for suspected compromise and security+reliability incidents.",
+    "description": "Respond to security crises with reliability in mind: contain, communicate, preserve evidence, eradicate, and recover — coordinated with SRE incident process. Use for suspected compromise and security+reliability incidents.",
     "sources": [
-      "Building Secure & Reliable Systems Ch17\u201318",
+      "Building Secure & Reliable Systems Ch17–18",
       "SRE Book 2e Ch22 examples"
     ]
   },
   {
     "name": "ai-supports-sre",
     "domain": "ai",
-    "description": "Use AI as an SRE force multiplier safely: triage assistance, telemetry interrogation, toil reduction, and bounded autonomy \u2014 from SRE Book 2e Ch21. Use when adopting AI ops tools or agentic incident helpers.",
+    "description": "Use AI as an SRE force multiplier safely: triage assistance, telemetry interrogation, toil reduction, and bounded autonomy — from SRE Book 2e Ch21. Use when adopting AI ops tools or agentic incident helpers.",
     "sources": [
       "SRE Book 2e Ch21",
       "SRE Book 2e Ch10 (AI in IR)"
@@ -372,7 +372,7 @@
   {
     "name": "sre-supports-ai",
     "domain": "ai",
-    "description": "Operate AI/ML systems reliably: AI SLOs, accelerator capacity, model qualification, observability of nondeterministic systems, and safety \u2014 from SRE Book 2e Ch20. Use when productionizing models/agents/GPU fleets.",
+    "description": "Operate AI/ML systems reliably: AI SLOs, accelerator capacity, model qualification, observability of nondeterministic systems, and safety — from SRE Book 2e Ch20. Use when productionizing models/agents/GPU fleets.",
     "sources": [
       "SRE Book 2e Ch20"
     ]
@@ -389,10 +389,10 @@
   {
     "name": "sre-in-diverse-environments",
     "domain": "ai",
-    "description": "Adapt SRE practices for startups, solo SRE, hybrid/legacy, and constrained orgs \u2014 from SRE Book 2e Ch22. Use when classic Google-scale patterns do not fit and you need pragmatic reliability.",
+    "description": "Adapt SRE practices for startups, solo SRE, hybrid/legacy, and constrained orgs — from SRE Book 2e Ch22. Use when classic Google-scale patterns do not fit and you need pragmatic reliability.",
     "sources": [
       "SRE Book 2e Ch22",
-      "Workbook Ch1/19\u201321"
+      "Workbook Ch1/19–21"
     ]
   },
   {
@@ -425,7 +425,7 @@
   {
     "name": "sre-engagement-model",
     "domain": "organization",
-    "description": "Design SRE engagement models: PRR-style gates, tiered engagement, outcomes-focused partnerships, and exit criteria \u2014 from Workbook and Book 2e. Use when taking on or offboarding services.",
+    "description": "Design SRE engagement models: PRR-style gates, tiered engagement, outcomes-focused partnerships, and exit criteria — from Workbook and Book 2e. Use when taking on or offboarding services.",
     "sources": [
       "Workbook Ch18",
       "SRE Book 2e Ch7",
@@ -435,10 +435,10 @@
   {
     "name": "operational-overload",
     "domain": "organization",
-    "description": "Detect and recover from operational overload: interrupts, paging load, and embedding SRE to recover \u2014 from Google SRE. Use when a team is drowning.",
+    "description": "Detect and recover from operational overload: interrupts, paging load, and embedding SRE to recover — from Google SRE. Use when a team is drowning.",
     "sources": [
       "Workbook Ch17",
-      "SRE Book 1e Ch29\u201330"
+      "SRE Book 1e Ch29–30"
     ]
   },
   {
@@ -484,7 +484,7 @@
     "domain": "operations",
     "description": "Establish pager hygiene standards: what deserves a page, runbook links, ownership, severity, and handoff quality. Use as a lightweight companion to alert-noise-reduction and on-call-excellence.",
     "sources": [
-      "SRE Book 1e Ch10\u201311",
+      "SRE Book 1e Ch10–11",
       "Workbook Ch5/8"
     ]
   },
@@ -515,7 +515,7 @@
     "description": "Prepare for holidays, seasonality, and campaign peaks: dependency scorecards, proven-vs-forecast volume, freeze/war-room discipline, staggered scale, and GO/NO-GO abort criteria. Use for Black Friday/Cyber Monday, year-end, or any correlated traffic surge readiness review.",
     "sources": [
       "SRE Book 2e Ch15 (capacity)",
-      "SRE Book 1e Ch21\u201322 (overload/cascades)",
+      "SRE Book 1e Ch21–22 (overload/cascades)",
       "SRE Book 2e Ch17 (resilience design)",
       "Building Secure & Reliable Systems (disaster prestaging themes)"
     ]

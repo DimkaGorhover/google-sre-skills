@@ -1,6 +1,6 @@
 # Google SRE Skills
 
-**57 tactical Cursor Agent skills** that turn Google’s SRE literature into workflows you can run in chat: design SLIs/SLOs from critical user journeys, run chaos engagements, prepare for seasonal peaks, cut pager noise, manage incidents, review resilience, ship canaries, adopt AI ops safely, and more.
+**57 tactical [Agent Skills](https://agentskills.io/)** for Claude Code, Codex, Grok Build, OpenCode, Pi and other skill-aware agents, that turn Google’s SRE literature into workflows you can run in chat: design SLIs/SLOs from critical user journeys, run chaos engagements, prepare for seasonal peaks, cut pager noise, manage incidents, review resilience, ship canaries, adopt AI ops safely, and more.
 
 This is not a book summary dump. Each skill is an **agent playbook** — principles, step-by-step workflow, decision rules, output template, anti-patterns, and links back to the canonical chapter.
 
@@ -10,7 +10,7 @@ This is not a book summary dump. Each skill is an **agent playbook** — princip
 
 ## Why this exists
 
-Google’s SRE books are excellent — and long. When you are in Cursor mid-incident, mid-RFC, or mid-onboarding, you need **executable structure**, not another chapter abstract.
+Google’s SRE books are excellent — and long. When you are in your coding agent mid-incident, mid-RFC, or mid-onboarding, you need **executable structure**, not another chapter abstract.
 
 | Pain | What this pack does |
 |------|---------------------|
@@ -42,15 +42,19 @@ Chapter → skill mapping: [`docs/SOURCE-MAP.md`](docs/SOURCE-MAP.md).
 
 ## Quick start
 
-### 1. Open the pack in Cursor
+### 1. Install
 
-```bash
-git clone https://github.com/mawero83/google-sre-skills.git
-cd google-sre-skills
-# Open this folder as a Cursor workspace (or add it to a multi-root workspace)
-```
+Every agent reads the same `skills/<name>/SKILL.md` folders. Pick yours:
 
-Skills live at `.cursor/skills/<name>/SKILL.md`. Cursor discovers them for this workspace.
+| Agent | Install |
+|-------|---------|
+| **Claude Code** | `/plugin marketplace add DimkaGorhover/google-sre-skills` then `/plugin install google-sre-skills@google-sre-skills` |
+| **OpenAI Codex** | `codex plugin marketplace add DimkaGorhover/google-sre-skills`, then install `google-sre-skills` from `/plugins` |
+| **Grok Build** (formerly Cursor) | Customize → Plugins → From GitHub Repository → `https://github.com/DimkaGorhover/google-sre-skills` |
+| **Pi** | `pi install git:github.com/DimkaGorhover/google-sre-skills@v1.0.0` |
+| **OpenCode** and ~50 other agents | `npx skills add DimkaGorhover/google-sre-skills` (add `-a opencode`, `-g` for global, `--skill <name>` for a subset) |
+
+Pin a release tag (e.g. `@v1.0.0`) where the installer supports it. Manifests: `.claude-plugin/`, `.codex-plugin/` + `.agents/plugins/`, `.cursor-plugin/` (Grok Build still reads this path), `package.json` (`pi` key).
 
 ### 2. Ask in natural language
 
@@ -77,10 +81,8 @@ Full index: [`docs/CATALOG.md`](docs/CATALOG.md) · machine-readable: [`docs/cat
 
 | Pattern | When |
 |---------|------|
-| **This repo as workspace** | Learning, experimenting, contributing |
-| **Copy `.cursor/skills/` into your app repo** | Want skills next to the service you operate |
-| **Git submodule** | Share one versioned pack across many repos |
-| **Symlink** `your-repo/.cursor/skills` → this pack | Local convenience without copying |
+| **Copy `skills/<name>/` into your repo's `.agents/skills/`** (or `.claude/skills/`) | Want skills committed next to the service you operate |
+| **Clone this repo** | Read and edit skills only; agents do not load a root `skills/` folder, so install with the table above to run them |
 
 ---
 
@@ -89,9 +91,11 @@ Full index: [`docs/CATALOG.md`](docs/CATALOG.md) · machine-readable: [`docs/cat
 Every skill directory:
 
 ```text
-.cursor/skills/<skill-name>/
-├── SKILL.md       # agent instructions (frontmatter + playbook)
-└── reference.md   # source map + canonical URLs
+skills/<skill-name>/
+├── SKILL.md            # agent instructions (frontmatter + playbook)
+├── reference.md        # source map + canonical URLs
+├── agents/openai.yaml  # Codex display name + short description
+└── templates/ ...      # optional bundled artifacts (relative links)
 ```
 
 Typical `SKILL.md` sections:
@@ -241,7 +245,7 @@ Use these as multi-step prompts.
 # Live faults require a separate authorized executor — this pack does not run them
 ```
 
-Portable contracts: [`docs/chaos/`](docs/chaos/) · [`docs/skill-foundations/`](docs/skill-foundations/).
+Portable contracts ship inside the skill: [`skills/chaos-engineering/`](skills/chaos-engineering/) (`contracts/`, `foundations/`, `templates/`, `schemas/`, `examples/`).
 
 ### Seasonal / holiday peak
 
@@ -296,9 +300,9 @@ Structured curricula (reading + skill exercises + artifacts):
 
 | Path | Who | Doc |
 |------|-----|-----|
-| Aspiring | New to SRE (~6 weeks) | [`docs/learning-paths/aspiring.md`](docs/learning-paths/aspiring.md) |
-| Practitioner | Working SREs (depth tracks) | [`docs/learning-paths/practitioner.md`](docs/learning-paths/practitioner.md) |
-| Leader | Managers / partners / transformation | [`docs/learning-paths/leader.md`](docs/learning-paths/leader.md) |
+| Aspiring | New to SRE (~6 weeks) | [`skills/learning-path-sre/paths/aspiring.md`](skills/learning-path-sre/paths/aspiring.md) |
+| Practitioner | Working SREs (depth tracks) | [`skills/learning-path-sre/paths/practitioner.md`](skills/learning-path-sre/paths/practitioner.md) |
+| Leader | Managers / partners / transformation | [`skills/learning-path-sre/paths/leader.md`](skills/learning-path-sre/paths/leader.md) |
 
 Or ask: *“Build me a curriculum with `learning-path-sre`.”*
 
@@ -306,17 +310,17 @@ Or ask: *“Build me a curriculum with `learning-path-sre`.”*
 
 ## Templates
 
-Copy-paste artifacts in [`docs/templates/`](docs/templates/):
+Copy-paste artifacts ship in each owning skill's `templates/` folder:
 
 | Template | Pairs with |
 |----------|------------|
-| [`slo-document.md`](docs/templates/slo-document.md) | `sli-slo-design` |
-| [`error-budget-policy.md`](docs/templates/error-budget-policy.md) | `error-budget-policy` |
-| [`incident-state.md`](docs/templates/incident-state.md) | `incident-management` |
-| [`postmortem.md`](docs/templates/postmortem.md) | `learning-from-incidents` |
-| [`oncall-handoff.md`](docs/templates/oncall-handoff.md) | `on-call-excellence` |
-| [`nalsd-worksheet.md`](docs/templates/nalsd-worksheet.md) | `nalsd-system-design` |
-| [`launch-checklist.md`](docs/templates/launch-checklist.md) | `reliable-launches` |
+| [`slo-document.md`](skills/sli-slo-design/templates/slo-document.md) | `sli-slo-design` |
+| [`error-budget-policy.md`](skills/error-budget-policy/templates/error-budget-policy.md) | `error-budget-policy` |
+| [`incident-state.md`](skills/incident-management/templates/incident-state.md) | `incident-management` |
+| [`postmortem.md`](skills/learning-from-incidents/templates/postmortem.md) | `learning-from-incidents` |
+| [`oncall-handoff.md`](skills/on-call-excellence/templates/oncall-handoff.md) | `on-call-excellence` |
+| [`nalsd-worksheet.md`](skills/nalsd-system-design/templates/nalsd-worksheet.md) | `nalsd-system-design` |
+| [`launch-checklist.md`](skills/reliable-launches/templates/launch-checklist.md) | `reliable-launches` |
 
 ---
 
@@ -324,15 +328,19 @@ Copy-paste artifacts in [`docs/templates/`](docs/templates/):
 
 ```text
 google-sre-skills/
-├── .cursor/skills/           # invocable skills (SKILL.md + reference.md)
+├── skills/                   # invocable skills (SKILL.md, reference.md, agents/, templates/)
+├── .claude-plugin/           # Claude Code plugin + marketplace
+├── .codex-plugin/            # Codex plugin
+├── .agents/plugins/          # Codex marketplace
+├── .cursor-plugin/           # Grok Build (formerly Cursor) plugin + marketplace
+├── package.json              # Pi package (pi.skills)
 ├── docs/
 │   ├── CATALOG.md            # human catalog
 │   ├── catalog.json          # machine index
 │   ├── SOURCE-MAP.md         # book chapter → skill
-│   ├── learning-paths/       # aspiring / practitioner / leader
-│   ├── templates/            # operational markdown templates
-│   ├── chaos/                # Dry Chaos planning contracts (no executor)
-│   └── skill-foundations/    # portable capabilities + telemetry semantics
+│   ├── chaos/FUTURE_PLATFORM_BACKLOG.md       # maintainer backlog (not shipped with the skill)
+│   └── skill-foundations/PORTABILITY_AUDIT.md # maintainer audit log
+├── CHANGELOG.md
 ├── README.md                 # you are here
 ├── llmReadme.md              # architecture notes for agents
 ├── AGENTS.md                 # contribution rules for agents
@@ -351,7 +359,7 @@ This published pack is **skills + docs only** (Markdown / YAML / JSON). No execu
 4. **Agent-discoverable** — third-person descriptions with clear WHAT + WHEN.  
 5. **Composable** — `related` links and playbook chains above.  
 6. **Safe by default** — especially AI/automation: humans own irreversible actions.  
-7. **Docs as the package** — edit `.cursor/skills/*/SKILL.md` and `docs/` directly; do not add runtime code.
+7. **Docs as the package** — edit `skills/*/SKILL.md` and `docs/` directly; do not add runtime code.
 
 ---
 
@@ -359,7 +367,7 @@ This published pack is **skills + docs only** (Markdown / YAML / JSON). No execu
 
 **Add or change a skill**
 
-1. Edit `.cursor/skills/<name>/SKILL.md` (and `reference.md`).  
+1. Edit `skills/<name>/SKILL.md` (and `reference.md`, `agents/openai.yaml`); bump its `metadata.version`.  
 2. Update [`docs/catalog.json`](docs/catalog.json) + [`docs/CATALOG.md`](docs/CATALOG.md) if the skill is new or the description changed.  
 3. Update [`docs/SOURCE-MAP.md`](docs/SOURCE-MAP.md) if it maps a new chapter.  
 4. Optionally add it to a learning path.
@@ -383,7 +391,7 @@ See [`AGENTS.md`](AGENTS.md), [`CONTRIBUTING.md`](CONTRIBUTING.md), and [`llmRea
 No. It teaches agents/humans how to *apply* public Google SRE ideas.
 
 **Do I need all 57 skills loaded?**  
-No. Cursor matches by description. Keep the pack; invoke what you need. For a slim install, copy only the skill folders you care about.
+No. Your agent matches by description. Keep the pack; invoke what you need. For a slim install, use `npx skills add DimkaGorhover/google-sre-skills --skill <name>` or copy only the skill folders you care about.
 
 **Will Book 2e chapter URLs work for free?**  
 Many 2e details are summarized from the [books hub](https://sre.google/books/) and [announcement](https://cloud.google.com/blog/products/devops-sre/sre-book-second-edition). 1e and Workbook chapters are freely readable on sre.google.

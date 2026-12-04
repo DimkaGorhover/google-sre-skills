@@ -1,0 +1,3 @@
+interface:
+  display_name: "SRE for AI Systems"
+  short_description: "Operate AI/ML systems with SLOs and capacity plans"

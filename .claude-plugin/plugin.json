@@ -1,0 +1,22 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "google-sre-skills",
+  "version": "1.0.0",
+  "description": "57 tactical agent skills that turn Google's SRE books into runnable workflows: SLIs/SLOs, burn-rate alerting, incidents, postmortems, on-call, capacity, chaos planning, launches and more.",
+  "author": {
+    "name": "mawero83",
+    "url": "https://github.com/mawero83"
+  },
+  "homepage": "https://github.com/DimkaGorhover/google-sre-skills",
+  "repository": "https://github.com/DimkaGorhover/google-sre-skills",
+  "license": "MIT",
+  "keywords": [
+    "sre",
+    "site-reliability-engineering",
+    "slo",
+    "incident-management",
+    "on-call",
+    "chaos-engineering",
+    "google-sre"
+  ]
+}

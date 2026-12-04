@@ -1,0 +1,3 @@
+interface:
+  display_name: "Cascading Failures"
+  short_description: "Detect and break retry storms and death spirals"

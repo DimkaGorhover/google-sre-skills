@@ -1,0 +1,3 @@
+interface:
+  display_name: "Data Pipelines"
+  short_description: "Make pipelines correct, fresh and idempotent"

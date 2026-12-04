@@ -1,0 +1,3 @@
+interface:
+  display_name: "Error Budget Policy"
+  short_description: "Draft and enforce an error budget policy"
